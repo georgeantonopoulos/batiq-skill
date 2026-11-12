@@ -151,7 +151,30 @@ be on one line in the real file; they are wrapped here for reading.) More recipe
   Parameter and action names are the same as the CLI. See the Python guide.
 - From outside the app, call `batiq-headless` with `subprocess` as above.
 
-## 7. Keep this skill current
+## 7. Make a node (extend BATIQ)
+
+When the user asks for a node BATIQ doesn't have, you can build one as an
+**extension** and hand it over for approval. Check first that `initialize`
+lists `changes.submit` in `capabilities`; older builds can't take extensions.
+
+- **Nodes are Rust only:** a **Rust sidecar** that BATIQ compiles itself,
+  built from BATIQ's own nodes (Blur, Merge, Transform, CC…) on its GPU
+  engine. A Python node is refused; Python is only for menus, dialogs and
+  pipeline tools (`[python]`).
+- **Controls:** `number`, `integer`, `toggle`, `choice`, `text`, `path`,
+  `color` (scene-linear RGB, never clamped); numbers and colour channels animate.
+- **Prove it with `batiq-headless`** before you submit: a neutral setting
+  leaves the image unchanged, an extreme one does what was asked, and time
+  a frame once it is built.
+- **Submit, never install:** `changes.submit` with a plain name. BATIQ shows
+  the artist a notice to Accept, Review or Reject, and any change can be
+  rolled back. Don't call `changes.accept` unless the user asks.
+
+The full chapter, with a tested Soft Glow node (manifest, Cargo.toml and
+`main.rs`), the test batch, the engine's node names and the submit call:
+[references/extend.md](references/extend.md).
+
+## 8. Keep this skill current
 
 This skill is a git checkout. To update it: `git -C <this folder> pull`.
 If BATIQ behaves differently from these notes, follow BATIQ and the docs.
