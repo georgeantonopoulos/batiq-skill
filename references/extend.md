@@ -280,6 +280,19 @@ Rules for sidecars:
 - **Crashes** only fail the render that hit them; the sidecar starts again
   on the next one. Still, return an `Err` rather than panicking.
 
+**Node contract.** Make the node behave like a built-in one:
+
+- **Masked effects declare it:** an effect on its first input sets
+  `mask = true` under `[[nodes]]` (and `api = "1.4"`). BATIQ adds the Mask
+  input and mix and applies them after the worker returns. Do not declare a
+  `mask` input or mask it yourself.
+- **Colours use the colour control:** one `type = "color"` control with
+  `default = [r, g, b]`, read with `cx.color(id)`; never three numbers.
+- **Every control resets:** right-click gives "Reset to default"; give each
+  control a sensible `default`.
+- **Inputs are named like built-ins:** `src` for the picture an effect
+  changes, `A` and `B` for merge-like nodes, `ref` for a reference.
+
 ## 3. Check it before you submit
 
 Set `BATIQ_EXTENSION_PATH` to your extension's folder (or a folder holding
