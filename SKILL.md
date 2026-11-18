@@ -78,6 +78,14 @@ Every request needs its own `id`. Use absolute paths.
 - `edit_function`, `edit_variants`, `edit_expression`, `node.*`
   (`node.input_slots`, `node.input_offers`, numeric inputs),
   `set.export_camera`.
+- `extensions.list`, `extensions.available`, `extensions.install` (`id`):
+  what is installed, what Get Extensions offers, and install one by id.
+  `edit_graph`'s `create_extension_node` (`extension`, `kind`) makes an
+  extension node; `analyze_node` with `"analysis": "<action>"` (and `frame`,
+  `last`) runs one of its jobs, such as SAM3's `track`.
+- `agent_skill.status`, `agent_skill.install` (`agent`): install or update
+  this skill for an agent. Python: `install_agent_skill()`,
+  `available_extensions()`, `install_extension(id)`.
 
 ### Discovering what you can do
 
