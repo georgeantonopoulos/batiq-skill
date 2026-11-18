@@ -388,7 +388,7 @@ you to.
 - **Safe mode:** hold Shift while BATIQ starts (macOS, Windows), start it
   with `--safe-mode`, or set `BATIQ_SAFE_MODE=1`: stock BATIQ, no
   extensions.
-- If BATIQ fails to start after a change, the next start rolls that change
+- If BATIQ crashes while starting after a change, the next start rolls that change
   back by itself.
 - Projects that use a node whose extension is gone keep its settings and
   render again once it is back.
