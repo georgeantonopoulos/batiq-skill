@@ -143,7 +143,9 @@ be on one line in the real file; they are wrapped here for reading.) More recipe
 - **Values are validated like the app.** Out-of-range or misspelled input is
   refused, never guessed. Read the error, it usually lists the valid options.
 - **Old project?** `validate_project` first; `migrate_project` to a new file
-  before editing.
+  before editing. Its `missing_extensions` lists extensions the project needs
+  and this machine lacks; their nodes pass their input through, so stop
+  before rendering if it is not empty.
 - **The 3D Set node needs a GPU.** `batiq-headless` uses one off-screen; with
   no GPU it errors by name rather than rendering black.
 - **Commands that need the live window** (selection, menus, open/save dialogs)

@@ -26,7 +26,8 @@ Read-only batches need no `destination` and write nothing.
 {"jsonrpc":"2.0","id":4,"method":"node.input_slots","params":{"project":"/shots/sh010/comp.batiq","node_id":4}}
 ```
 
-`validate_project` says whether the file needs migrating. `node.input_slots`
+`validate_project` says whether the file needs migrating, and
+`missing_extensions` lists any extension it uses that is not installed. `node.input_slots`
 names each input (a Merge has `A` = 0, `B` = 1, `mask` = 2).
 
 To see every action `edit_graph` accepts in this build, send one it does not
