@@ -10,7 +10,7 @@ through its command line. It is one folder with a `SKILL.md`. Do this:
    | --- | --- |
    | Claude Code | `~/.claude/skills/batiq` |
    | OpenAI Codex | `~/.agents/skills/batiq` (older Codex builds: `~/.codex/skills/batiq`) |
-   | Google Antigravity | `~/.gemini/antigravity/skills/batiq` |
+   | Google Antigravity | `~/.gemini/config/skills/batiq` (older Antigravity builds: `~/.gemini/antigravity/skills/batiq`) |
    | Gemini CLI, Cursor, others that read Agent Skills | that tool's skills folder, else `~/.agents/skills/batiq` |
 
    On Windows, `~` is `%USERPROFILE%`.
