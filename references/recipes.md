@@ -114,7 +114,8 @@ A Camera Tracker solves with `analyze_node` (`frame`, `last`) and
 
 These have richer data than fits here. Read the guide before writing them:
 
-- 3D Set (cards, USD/Alembic, lights, cameras, passes, `connect_offer`):
+- 3D Set (cards, USD/Alembic, Gaussian splats (`.ply`), lights, cameras,
+  passes, `connect_offer`):
   https://batiq.app/guides/python.md and https://batiq.app/tutorial-3d-set
 - Functions: https://batiq.app/guides/functions.md
 - Remote Links: https://batiq.app/guides/links.md
