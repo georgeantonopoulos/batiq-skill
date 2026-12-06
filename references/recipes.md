@@ -110,6 +110,29 @@ Edit the migrated copy, not the original.
 A Camera Tracker solves with `analyze_node` (`frame`, `last`) and
 `bake_camera` keys the result into a 3D Set's camera; see the CLI guide.
 
+## Gaussian splats in a 3D Set
+
+A splat capture (`.ply`) goes in `set.files` like any scene file. Its up axis
+is set per file by path (`auto`, `y_up`, `y_down`, `z_up`; `auto` follows
+the file's header). `set.splat_blend` is `"srgb"` (default, sharp edges as
+the capture's own viewer shows them) or `"linear"` (blends like the comp).
+`set.passes` adds depth, normals, position, motion and Cryptomatte layers,
+which splats write too. Compressed SuperSplat `.ply` files are refused with
+a named error.
+
+```json
+{"jsonrpc":"2.0","id":3,"method":"edit_graph","params":{"new":true,"destination":"/shots/sh040/splat.batiq","actions":[
+  {"action":"create","kind":"Set"},
+  {"action":"set","node":"$0","name":"set.files","value":["/caps/room.ply"]},
+  {"action":"set","node":"$0","name":"set.up_axes","value":{"/caps/room.ply":"z_up"}},
+  {"action":"set","node":"$0","name":"set.splat_blend","value":"linear"},
+  {"action":"set","node":"$0","name":"set.passes","value":true}
+]}}
+```
+
+Python: `stage = batiq.nodes.create('Set')`, then
+`stage['set.up_axes'] = {'/caps/room.ply': 'z_up'}`.
+
 ## 3D Set, Functions, Remote Links, NodeGen
 
 These have richer data than fits here. Read the guide before writing them:

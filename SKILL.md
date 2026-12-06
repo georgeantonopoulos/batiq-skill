@@ -147,7 +147,8 @@ be on one line in the real file; they are wrapped here for reading.) More recipe
   and this machine lacks; their nodes pass their input through, so stop
   before rendering if it is not empty.
 - **The 3D Set node needs a GPU.** `batiq-headless` uses one off-screen; with
-  no GPU it errors by name rather than rendering black.
+  no GPU it errors by name rather than rendering black. It loads USD,
+  Alembic and Gaussian splat captures (`.ply`); see the splat recipe.
 - **Commands that need the live window** (selection, menus, open/save dialogs)
   are refused headless. Use the request's `project` / `destination` / `new`.
 - **Don't overwrite the user's project** unless asked: write to a new
