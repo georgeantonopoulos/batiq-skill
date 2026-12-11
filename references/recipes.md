@@ -133,6 +133,16 @@ a named error.
 Python: `stage = batiq.nodes.create('Set')`, then
 `stage['set.up_axes'] = {'/caps/room.ply': 'z_up'}`.
 
+**Animated splats:** a numbered PLY pattern in `set.files`
+(`"/caps/cloud.%04d.ply"`) plays one file a frame. `set.sequences`, keyed by
+the pattern, sets how: `{"first": 1, "last": 24, "offset": -1000,
+"outside": "loop"}`, where timeline frame `f` shows file frame `f + offset`
+and `outside` is `"hold"` (default), `"loop"` or `"error"`. A file meant as a
+still that sits beside numbered siblings (`scan_v2.ply` next to
+`scan_v1.ply`) becomes just that file with
+`{"action":"set_splat_file","set_node":6,"file":0,"just_this_file":true}`
+(Python: `set_node.set_splat_file(0, just_this_file=True)`).
+
 ## 3D Set, Functions, Remote Links, NodeGen
 
 These have richer data than fits here. Read the guide before writing them:

@@ -269,13 +269,15 @@ Rules for sidecars:
   never round them to 8 or 16 bits.
 - **Size and position:** your result may be any size: set its `width`,
   `height` and windows.
-- **Rust:** BATIQ builds with the machine's native stable toolchain, which
-  must be Rust 1.85 or newer; a missing or older one fails the node saying
-  which command installs it.
+- **Rust:** nothing needs installing. The first time, a released BATIQ
+  downloads Rust from rust-lang.org and its own engine, ready-compiled for
+  that version and machine (about 1 GB unpacked), with a progress bar on the
+  node; both stay in BATIQ's data folder. `serde` (with `derive`) and
+  `serde_json` are the engine's own copies. A development build of BATIQ
+  uses the machine's own stable Rust instead.
 - **Building:** BATIQ builds the crate the first time the node renders, and
-  again when its source or BATIQ changes. The first build compiles the
-  engine and takes a couple of minutes (about 2.5 minutes on an M1 Max);
-  later ones take seconds. A crate that does not compile fails its node with
+  again when its source or BATIQ changes. After the first downloads, builds
+  take seconds. A crate that does not compile fails its node with
   the compiler's message: read it, fix it, bump `version`, submit again.
 - **Crashes** only fail the render that hit them; the sidecar starts again
   on the next one. Still, return an `Err` rather than panicking.
