@@ -83,6 +83,13 @@ Every request needs its own `id`. Use absolute paths.
   `edit_graph`'s `create_extension_node` (`extension`, `kind`) makes an
   extension node; `analyze_node` with `"analysis": "<action>"` (and `frame`,
   `last`) runs one of its jobs, such as SAM3's `track`.
+- `extensions.models` (`id`), `extensions.download_model` (`id`, `model`;
+  `token` saves a gated model's site token first, such as Hugging Face for
+  SAM 3), `extensions.link_model` (`id`, `model`, `folder`: use a copy
+  already on the machine, a Hugging Face cache works) and
+  `extensions.delete_model`: an extension's model weights. Python:
+  `extension_models`, `download_extension_model(..., token=)`,
+  `link_extension_model`, `delete_extension_model`.
 - `agent_skill.status`, `agent_skill.install` (`agent`): install or update
   this skill for an agent. Python: `install_agent_skill()`,
   `available_extensions()`, `install_extension(id)`.
