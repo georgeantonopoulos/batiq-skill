@@ -100,7 +100,7 @@ The tool tells you what it accepts. Use these instead of guessing:
 
 - **All `edit_graph` actions:** send an unknown action such as
   `{"action":"help"}` in a read-only batch. The error lists every action name.
-- **A node's parameters:** `{"action":"params","node":"Blur1"}`. A wrong
+- **A node's parameters:** `{"action":"params","node":"Detail1"}`. A wrong
   parameter name is refused with the full list.
 - **What a node's inputs take / what a wire can land on:**
   `node.input_slots` and `node.input_offers` (for a 3D Set: cards, sky,
