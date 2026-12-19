@@ -74,6 +74,12 @@ Every request needs its own `id`. Use absolute paths.
   `new: true` with `destination`. A batch of reads only needs no destination.
 - `render`: `project`, `output`, `frames: {start, end, step}`, optional
   `write_node`, `variants`, `variant_options`, `variant_presets`.
+- When `capabilities.review_shot` is true, compare two saved versions with
+  `review_shot` (`reference` and `project` paths, optional inclusive `range`
+  and normalized `roi` as [left, top, right, bottom]). Both active Viewers
+  read their media from disk. Inspect the returned `highlights` first, up
+  to five frames ranked by preview differences. `nodes` lists upstream edits.
+  Check the full-size image before drawing conclusions about fine detail.
 - `validate_project`, `migrate_project`: check or upgrade an old file.
 - `edit_function`, `edit_variants`, `edit_expression`, `node.*`
   (`node.input_slots`, `node.input_offers`, numeric inputs),
