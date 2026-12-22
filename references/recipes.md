@@ -143,11 +143,17 @@ still that sits beside numbered siblings (`scan_v2.ply` next to
 `{"action":"set_splat_file","set_node":6,"file":0,"just_this_file":true}`
 (Python: `set_node.set_splat_file(0, just_this_file=True)`).
 
+**Splats inside EXR:** some tools write the plate and its splats into one EXR
+per frame. Give the same pattern (`"/shots/sh040/plate.%04d.exr"`) to a Read
+for the plate and to `set.files` for the splats; `set.sequences` and
+`set.up_axes` work as for PLY. A Merge with the Set over the Read puts them
+back together. An ordinary EXR with no splats in it is refused by name.
+
 ## 3D Set, Functions, Remote Links, NodeGen
 
 These have richer data than fits here. Read the guide before writing them:
 
-- 3D Set (cards, USD/Alembic, Gaussian splats (`.ply`), lights, cameras,
+- 3D Set (cards, USD/Alembic, Gaussian splats (`.ply`, `.exr`), lights, cameras,
   passes, `connect_offer`):
   https://batiq.app/guides/python.md and https://batiq.app/tutorial-3d-set
 - Functions: https://batiq.app/guides/functions.md
